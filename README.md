@@ -11,8 +11,9 @@
 
 ##### Associated CVEs
 
-- [CVE-2026-0227 (PAN-OS)](https://nvd.nist.gov/vuln/detail/CVE-2026-0227)
-- [CVE-2024-3400 (PAN-OS)](https://nvd.nist.gov/vuln/detail/cve-2024-3400)
+- These vulnerabilities below map to <i>T1562.013</i> because they provide the Initial Access or Privilege Escalation required to execute the technique
+    - [CVE-2026-0227 (PAN-OS)](https://nvd.nist.gov/vuln/detail/CVE-2026-0227)
+    - [CVE-2024-3400 (PAN-OS)](https://nvd.nist.gov/vuln/detail/cve-2024-3400)
 
 ### Query Instructions
 
