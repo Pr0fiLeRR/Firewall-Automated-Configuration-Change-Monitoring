@@ -1,0 +1,22 @@
+//#########################################################################################
+//##  PLATFORM: Palo Alto Firewall
+//##  AUTHOR: IGOR OLIVEIRA (#IO)
+//##  LOCATION: Microsoft Sentinel | Logs
+//##  TITLE: KQL to daily search for firewall changes that can be performed by the engineer
+//#########################################################################################
+let endDate = datetime_local_to_utc(todatetime('2026-02-10 00:00:00'),'US/Pacific');
+let startDate = endDate - 1d;
+CommonSecurityLog
+    | where TimeGenerated between (startDate .. endDate)
+    | where Activity == "CONFIG"
+    | where DeviceAction != "audit-commit"
+    | extend
+        Client = DestinationServiceName,
+        Administrator = DestinationUserName,
+        Host_IP = SourceHostName,
+        Command = DeviceAction,
+        Result = DeviceEventClassID,
+        Configuration_Path = Message,
+        Before_Change = DeviceCustomString1,
+        After_Change = DeviceCustomString2
+    | project-reorder TimeGenerated, Administrator, Host_IP, Client, Command, Result, Configuration_Path, Before_Change, After_Change
